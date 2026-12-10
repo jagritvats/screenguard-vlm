@@ -35,9 +35,10 @@ import re
 import urllib.request
 from io import BytesIO
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from PIL import Image
+if TYPE_CHECKING:
+    from PIL import Image
 
 DEFAULT_MODEL_ID = "jagrit/ScreenGuard-VLM-4B-v3"
 DEFAULT_BASE_MODEL_ID = "Qwen/Qwen3-VL-4B-Instruct"
@@ -141,6 +142,8 @@ def _build_user_prompt(policy_profile: str) -> str:
 
 
 def _load_resized_image(image_path: str, max_edge: int) -> tuple[Image.Image, int, int]:
+    from PIL import Image
+
     img = Image.open(image_path).convert("RGB")
     orig_w, orig_h = img.size
     longest = max(orig_w, orig_h)
