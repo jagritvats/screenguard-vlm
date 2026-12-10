@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-12-09T15:55:33.899700+00:00",
+  "stage": "v3_rl",
+  "policy_profile": "desktop_privacy",
+  "max_edge": 1536,
+  "n_images": 30,
+  "n_gold_images": 25,
+  "n_negative_images": 5,
+  "total_gold_spans": 133,
+  "total_pred_boxes": 193,
+  "region_zero_leak": 0.48,
+  "region_zero_leak_count": "12/25",
+  "pure_iou30_region_zero_leak": 0.48,
+  "strict_zero_leak": 0.32,
+  "strict_zero_leak_count": "8/25",
+  "region_span_recall": 0.8045,
+  "region_span_caught": "107/133",
+  "oversmash_neg_rate": 0.0,
+  "oversmash_neg_count": "0/5",
+  "avg_neg_fp_boxes": 0.0,
+  "area_oversmash_pct_all": 0.345,
+  "area_oversmash_pct_neg": 0.0,
+  "region_iou30": {
+    "tp": 107,
+    "fp": 86,
+    "fn": 26,
+    "precision": 0.5544,
+    "recall": 0.8045,
+    "f1": 0.6564,
+    "f2": 0.7379
+  },
+  "region_iou50": {
+    "tp": 88,
+    "fp": 105,
+    "fn": 45,
+    "precision": 0.456,
+    "recall": 0.6617,
+    "f1": 0.5399,
+    "f2": 0.6069
+  },
+  "strict_iou30": {
+    "tp": 100,
+    "fp": 93,
+    "fn": 33,
+    "precision": 0.5181,
+    "recall": 0.7519,
+    "f1": 0.6135,
+    "f2": 0.6897
+  },
+  "format_valid_rate": 1.0,
+  "latency_ms": {
+    "p50": 14926.7,
+    "mean": 12258.2
+  },
+  "per_category": {
+    "private_person": {
+      "count": 60,
+      "region_recall": 0.7,
+      "strict_recall": 0.6833,
+      "region_hits": 42,
+      "strict_hits": 41
+    },
+    "private_email": {
+      "count": 22,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 22,
+      "strict_hits": 22
+    },
+    "secret": {
+      "count": 11,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 11,
+      "strict_hits": 11
+    },
+    "private_company": {
+      "count": 10,
+      "region_recall": 0.8,
+      "strict_recall": 0.8,
+      "region_hits": 8,
+      "strict_hits": 8
+    },
+    "private_url": {
+      "count": 9,
+      "region_recall": 1.0,
+      "strict_recall": 0.3333,
+      "region_hits": 9,
+      "strict_hits": 3
+    },
+    "private_phone": {
+      "count": 6,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 6,
+      "strict_hits": 6
+    },
+    "private_repo": {
+      "count": 6,
+      "region_recall": 0.3333,
+      "strict_recall": 0.3333,
+      "region_hits": 2,
+      "strict_hits": 2
+    },
+    "private_channel": {
+      "count": 5,
+      "region_recall": 0.8,
+      "strict_recall": 0.8,
+      "region_hits": 4,
+      "strict_hits": 4
+    },
+    "private_address": {
+      "count": 4,
+      "region_recall": 0.75,
+      "strict_recall": 0.75,
+      "region_hits": 3,
+      "strict_hits": 3
+    }
+  },
+  "neg_fp_examples": [],
+  "eval_wall_seconds": 367.76
+}

@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-10T04:34:31.355054+00:00",
+  "llama_cpp_rev": "0bc838c",
+  "cuda_arch": "75",
+  "build_seconds": 5518.8,
+  "total_stage_seconds": 6215.8,
+  "files": {
+    "ScreenGuard-VLM-4B-v3-Q4_K_M.gguf": {
+      "bytes": 2497281856,
+      "gb": 2.326
+    },
+    "ScreenGuard-VLM-4B-v3-Q8_0.gguf": {
+      "bytes": 4280406336,
+      "gb": 3.986
+    },
+    "ScreenGuard-VLM-4B-v3-mmproj-F16.gguf": {
+      "bytes": 836180320,
+      "gb": 0.779
+    }
+  },
+  "mmproj_meta": {
+    "inspect_error": "cannot import name 'GGUFReader' from 'gguf' (unknown location)"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-10T05:34:29.211481+00:00",
+  "files": {
+    "ScreenGuard-VLM-4B-v3-Q4_K_M.gguf": {
+      "bytes": 2497281856,
+      "sha256": "4f5238a6ea1464bfeb3916b908bc4402e99d1e25ac407907dd0cd0da276154ce",
+      "split": true,
+      "parts": [
+        {
+          "name": "ScreenGuard-VLM-4B-v3-Q4_K_M.gguf.part00",
+          "bytes": 1468006400,
+          "sha256": "fa932504b9e47dcf53cfb68cbc6fa1f5a6d0750bc611ca448d72e69a3a50cfec"
+        },
+        {
+          "name": "ScreenGuard-VLM-4B-v3-Q4_K_M.gguf.part01",
+          "bytes": 1029275456,
+          "sha256": "bf273b2b8e15a928717df1444206c65409216d288960998b4b96a0cb2ee6bb3f"
+        }
+      ]
+    },
+    "ScreenGuard-VLM-4B-v3-Q8_0.gguf": {
+      "bytes": 4280406336,
+      "sha256": "07387dbf2ac3feb0c5f82dbb6417b03ae371701cc9c269a2202ab8692d81cbff",
+      "split": true,
+      "parts": [
+        {
+          "name": "ScreenGuard-VLM-4B-v3-Q8_0.gguf.part00",
+          "bytes": 1468006400,
+          "sha256": "eaca20e1b6e6204d3b00bf28d7dafcfbf748bd0cc356b9eb69e4a26f2cd54bcb"
+        },
+        {
+          "name": "ScreenGuard-VLM-4B-v3-Q8_0.gguf.part01",
+          "bytes": 1468006400,
+          "sha256": "6bdb79dd3f17c2afda389d19af063fde3caa2acabd788a3ec38a00f117200f43"
+        },
+        {
+          "name": "ScreenGuard-VLM-4B-v3-Q8_0.gguf.part02",
+          "bytes": 1344393536,
+          "sha256": "a67c8de1d96c3a620d9bd3e7fec6b715a7adb89e925c512f61a6dcb16a99d3e6"
+        }
+      ]
+    },
+    "ScreenGuard-VLM-4B-v3-mmproj-F16.gguf": {
+      "bytes": 836180320,
+      "sha256": "ffd9015830128e459e2a2c896aceedd58ffcda2694a32b5a0bc69a539f04beea",
+      "split": false,
+      "parts": [
+        {
+          "name": "ScreenGuard-VLM-4B-v3-mmproj-F16.gguf",
+          "bytes": 836180320,
+          "sha256": "ffd9015830128e459e2a2c896aceedd58ffcda2694a32b5a0bc69a539f04beea"
+        }
+      ]
+    }
+  }
+}

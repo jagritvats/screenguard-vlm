@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "screenguard-vlm"
+version = "0.1.0"
+description = "Apache-2.0 Policy-Conditioned Visual Secret & PII Firewall VLM with Reversible Typed Placeholders"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=10.0.0",
+    "pytest>=8.0.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4.0",
+    "transformers>=4.49.0",
+    "datasets>=3.0.0",
+    "accelerate>=1.0.0",
+    "peft>=0.14.0",
+    "trl>=0.15.0",
+    "unsloth",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

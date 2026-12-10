@@ -1,0 +1,133 @@
+{
+  "timestamp_utc": "2026-12-10T05:19:24.783150+00:00",
+  "arm": "vllm_bf16_1536",
+  "engine": "vLLM",
+  "quant": "FP16 (merged BF16 on T4)",
+  "policy_profile": "desktop_privacy",
+  "max_edge": 1536,
+  "n_images": 30,
+  "n_gold_images": 25,
+  "n_negative_images": 5,
+  "total_gold_spans": 133,
+  "total_pred_boxes": 190,
+  "region_zero_leak": 0.44,
+  "region_zero_leak_count": "11/25",
+  "pure_iou30_region_zero_leak": 0.44,
+  "strict_zero_leak": 0.28,
+  "strict_zero_leak_count": "7/25",
+  "region_span_recall": 0.7594,
+  "region_span_caught": "101/133",
+  "oversmash_neg_rate": 0.0,
+  "oversmash_neg_count": "0/5",
+  "avg_neg_fp_boxes": 0.0,
+  "area_oversmash_pct_all": 0.3583,
+  "area_oversmash_pct_neg": 0.0,
+  "region_iou30": {
+    "tp": 101,
+    "fp": 89,
+    "fn": 32,
+    "precision": 0.5316,
+    "recall": 0.7594,
+    "f1": 0.6254,
+    "f2": 0.6994
+  },
+  "region_iou50": {
+    "tp": 90,
+    "fp": 100,
+    "fn": 43,
+    "precision": 0.4737,
+    "recall": 0.6767,
+    "f1": 0.5573,
+    "f2": 0.6233
+  },
+  "strict_iou30": {
+    "tp": 95,
+    "fp": 95,
+    "fn": 38,
+    "precision": 0.5,
+    "recall": 0.7143,
+    "f1": 0.5882,
+    "f2": 0.6579
+  },
+  "format_valid_rate": 1.0,
+  "latency_ms": {
+    "p50": 31398.5,
+    "p95": 57492.5,
+    "mean": 29405.4,
+    "min": 2791.9,
+    "max": 65340.6
+  },
+  "tokens": {
+    "mean_prompt_tokens": 1666,
+    "mean_completion_tokens": 414.6
+  },
+  "peak_vram_mb": 13567.0,
+  "peak_rss_mb": 2697.8,
+  "per_category": {
+    "private_person": {
+      "count": 60,
+      "region_recall": 0.6167,
+      "strict_recall": 0.6,
+      "region_hits": 37,
+      "strict_hits": 36
+    },
+    "private_email": {
+      "count": 22,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 22,
+      "strict_hits": 22
+    },
+    "secret": {
+      "count": 11,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 11,
+      "strict_hits": 11
+    },
+    "private_company": {
+      "count": 10,
+      "region_recall": 0.9,
+      "strict_recall": 0.9,
+      "region_hits": 9,
+      "strict_hits": 9
+    },
+    "private_url": {
+      "count": 9,
+      "region_recall": 0.7778,
+      "strict_recall": 0.2222,
+      "region_hits": 7,
+      "strict_hits": 2
+    },
+    "private_phone": {
+      "count": 6,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 6,
+      "strict_hits": 6
+    },
+    "private_repo": {
+      "count": 6,
+      "region_recall": 0.3333,
+      "strict_recall": 0.3333,
+      "region_hits": 2,
+      "strict_hits": 2
+    },
+    "private_channel": {
+      "count": 5,
+      "region_recall": 0.6,
+      "strict_recall": 0.6,
+      "region_hits": 3,
+      "strict_hits": 3
+    },
+    "private_address": {
+      "count": 4,
+      "region_recall": 1.0,
+      "strict_recall": 1.0,
+      "region_hits": 4,
+      "strict_hits": 4
+    }
+  },
+  "neg_fp_examples": [],
+  "eval_wall_seconds": 882.9
+}

@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-09T06:15:49.741355+00:00",
+  "packed_zips": {
+    "sft_lora.zip": 140.89,
+    "rl_lora.zip": 140.89
+  },
+  "beats_run1_gate": false,
+  "gguf_attempted": false,
+  "gguf_succeeded": false,
+  "gguf_files": [],
+  "modelfile_created": false,
+  "v2_sft_zero_leak": 0.24,
+  "v2_sft_hn_frr": 0.005333,
+  "v2_rl_zero_leak": 0.22,
+  "v2_rl_hn_frr": 0.002667,
+  "note": "v2 dramatically beat Run 1 on Hard-Neg FRR (0.27% vs 21.07%), Precision (99.12% vs 84.39%), Oversmash (0.061% vs 0.503%), and Mean RLVR Reward (0.7996 SFT / 0.7902 GRPO vs 0.7735), but did not beat Run 1 on Region Zero-Leak (24.0% SFT / 22.0% GRPO vs 57.0%); skipping GGUF export per dual-metric gate and preserving sft_lora.zip + rl_lora.zip."
+}

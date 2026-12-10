@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-12-10T02:50:21.719124+00:00",
+  "base_model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "merged_dir": "/content/ScreenGuard-VLM-4B-v3",
+  "total_params": 4437815808,
+  "total_size_gb": 8.277,
+  "adapter_total_keys": 696,
+  "adapter_vision_keys": 192,
+  "adapter_lang_keys": 504,
+  "attached_lora_params": 696,
+  "attached_vision_lora_params": 192,
+  "attached_lang_lora_params": 504,
+  "probe_l2_diffs": {
+    "model.visual.blocks.0.attn.qkv.weight": 0.446205,
+    "model.visual.blocks.0.mlp.linear_fc1.weight": 0.482869,
+    "model.visual.merger.linear_fc1.weight": 0.0,
+    "model.language_model.layers.0.self_attn.q_proj.weight": 0.487469,
+    "model.language_model.layers.0.mlp.gate_proj.weight": 0.796439
+  },
+  "saved_files": [
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "model-00001-of-00005.safetensors",
+    "model-00002-of-00005.safetensors",
+    "model-00003-of-00005.safetensors",
+    "model-00004-of-00005.safetensors",
+    "model-00005-of-00005.safetensors",
+    "model.safetensors.index.json",
+    "processor_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "merge_seconds": 783.01
+}

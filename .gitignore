@@ -1,0 +1,25 @@
+# Generated synthetic datasets & Colab distribution bundles
+data/
+dist/
+
+# Local binary pointer notes & raw per-sample prediction dumps (may contain synthetic benchmark token strings)
+BINARIES_LOCATION.txt
+artifacts/**/*.jsonl
+
+# Python / pytest / build / model weights
+target/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.gguf
+*.safetensors
+*.zip
+*.tar.gz
+*.pt
+*.bin
+.env
+*.bak

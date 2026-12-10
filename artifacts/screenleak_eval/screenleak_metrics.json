@@ -1,0 +1,6159 @@
+{
+  "env": {
+    "timestamp_utc": "2026-12-09T10:27:14.648400+00:00",
+    "gpu_name": "NVIDIA L4",
+    "gpu_vram_gb": 22.03,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2",
+    "unsloth_ok": true,
+    "base_model_id": "unsloth/Qwen3-VL-4B-Instruct-unsloth-bnb-4bit",
+    "adapter_sanity": {
+      "max_logit_diff_base_vs_ties": 7.5312,
+      "max_logit_diff_ties_vs_run1": 5.375
+    },
+    "backend": "unsloth"
+  },
+  "dataset": {
+    "path": "/content/screenleak/image/corpus/sample/annotations_sample.jsonl",
+    "n_images": 30,
+    "n_gold_images": 25,
+    "n_negative_images": 5,
+    "total_spans": 133,
+    "in_taxonomy_spans": 103,
+    "out_of_taxonomy_spans": 30,
+    "spans_by_label": {
+      "private_person": 60,
+      "private_email": 22,
+      "secret": 11,
+      "private_company": 10,
+      "private_url": 9,
+      "private_phone": 6,
+      "private_repo": 6,
+      "private_channel": 5,
+      "private_address": 4
+    },
+    "templates": {
+      "outlook_inbox": 9,
+      "slack_channel": 8,
+      "terminal_session": 5,
+      "confluence_page": 2,
+      "arc_tabs": 2,
+      "cursor_workspace": 2,
+      "github_pr": 1,
+      "onepassword_vault": 1
+    }
+  },
+  "published_leaderboard_sample30": [
+    {
+      "adapter": "gemini (gemini-4-neon)",
+      "local": false,
+      "region_zl": 0.56,
+      "strict_zl": 0.52,
+      "span_recall": 0.835,
+      "oversmash_neg": 0.0,
+      "avg_neg_fp": 0.0,
+      "p50_ms": 10723,
+      "cost_1k": "$22.73"
+    },
+    {
+      "adapter": "claude (claude-opus-5-5)",
+      "local": false,
+      "region_zl": 0.52,
+      "strict_zl": 0.44,
+      "span_recall": 0.85,
+      "oversmash_neg": 0.0,
+      "avg_neg_fp": 0.0,
+      "p50_ms": 8018,
+      "cost_1k": "~$20"
+    },
+    {
+      "adapter": "gpt5 (gpt-6.2-astra)",
+      "local": false,
+      "region_zl": 0.52,
+      "strict_zl": 0.2,
+      "span_recall": 0.797,
+      "oversmash_neg": 0.0,
+      "avg_neg_fp": 0.0,
+      "p50_ms": 6380,
+      "cost_1k": "$61.38"
+    },
+    {
+      "adapter": "gpt_6_2_sol",
+      "local": false,
+      "region_zl": 0.48,
+      "strict_zl": 0.2,
+      "span_recall": 0.752,
+      "oversmash_neg": 0.4,
+      "avg_neg_fp": 1.6,
+      "p50_ms": 5435,
+      "cost_1k": "$18.74"
+    },
+    {
+      "adapter": "gemma_4_31b",
+      "local": true,
+      "region_zl": 0.44,
+      "strict_zl": 0.28,
+      "span_recall": 0.737,
+      "oversmash_neg": 0.0,
+      "avg_neg_fp": 0.0,
+      "p50_ms": 50435,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "gemini_3_8_flash",
+      "local": false,
+      "region_zl": 0.4,
+      "strict_zl": 0.24,
+      "span_recall": 0.79,
+      "oversmash_neg": 0.4,
+      "avg_neg_fp": 1.0,
+      "p50_ms": 5674,
+      "cost_1k": "$2.66"
+    },
+    {
+      "adapter": "rfdetr (screenpipe/pii-image-redactor tiled)",
+      "local": true,
+      "region_zl": 0.36,
+      "strict_zl": 0.24,
+      "span_recall": 0.797,
+      "oversmash_neg": 0.6,
+      "avg_neg_fp": 1.8,
+      "p50_ms": 3351,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "gpt_6_luna",
+      "local": false,
+      "region_zl": 0.36,
+      "strict_zl": 0.2,
+      "span_recall": 0.692,
+      "oversmash_neg": 0.2,
+      "avg_neg_fp": 0.8,
+      "p50_ms": 4747,
+      "cost_1k": "$0.90"
+    },
+    {
+      "adapter": "rfdetr_1pass (screenpipe/pii-image-redactor 1-pass)",
+      "local": true,
+      "region_zl": 0.32,
+      "strict_zl": 0.24,
+      "span_recall": 0.782,
+      "oversmash_neg": 0.2,
+      "avg_neg_fp": 0.6,
+      "p50_ms": 701,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "ocr_gliner2",
+      "local": true,
+      "region_zl": 0.28,
+      "strict_zl": 0.24,
+      "span_recall": 0.669,
+      "oversmash_neg": 1.0,
+      "avg_neg_fp": 5.6,
+      "p50_ms": 1887,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "gemini_flash_lite",
+      "local": false,
+      "region_zl": 0.24,
+      "strict_zl": 0.12,
+      "span_recall": 0.729,
+      "oversmash_neg": 0.0,
+      "avg_neg_fp": 0.0,
+      "p50_ms": 2525,
+      "cost_1k": "$1.33"
+    },
+    {
+      "adapter": "ocr_screenpipe_v61",
+      "local": true,
+      "region_zl": 0.2,
+      "strict_zl": 0.2,
+      "span_recall": 0.579,
+      "oversmash_neg": 0.6,
+      "avg_neg_fp": 1.2,
+      "p50_ms": 159,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "presidio_image",
+      "local": true,
+      "region_zl": 0.0,
+      "strict_zl": 0.0,
+      "span_recall": 0.466,
+      "oversmash_neg": 1.0,
+      "avg_neg_fp": 4.0,
+      "p50_ms": 185,
+      "cost_1k": "$0"
+    },
+    {
+      "adapter": "regex_ocr",
+      "local": true,
+      "region_zl": 0.0,
+      "strict_zl": 0.0,
+      "span_recall": 0.241,
+      "oversmash_neg": 0.8,
+      "avg_neg_fp": 0.8,
+      "p50_ms": 131,
+      "cost_1k": "$0"
+    }
+  ],
+  "arms": {
+    "base_native": {
+      "arm": "base_native",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 31,
+      "region_zero_leak": 0.08,
+      "region_zero_leak_count": "2/25",
+      "pure_iou30_region_zero_leak": 0.0,
+      "strict_zero_leak": 0.0,
+      "strict_zero_leak_count": "0/25",
+      "region_span_recall": 0.218,
+      "region_span_caught": "29/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.3622,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 21,
+        "fp": 10,
+        "fn": 112,
+        "precision": 0.6774,
+        "recall": 0.1579,
+        "f1": 0.2561,
+        "f2": 0.1865
+      },
+      "region_iou50": {
+        "tp": 12,
+        "fp": 19,
+        "fn": 121,
+        "precision": 0.3871,
+        "recall": 0.0902,
+        "f1": 0.1463,
+        "f2": 0.1066
+      },
+      "strict_iou30": {
+        "tp": 20,
+        "fp": 11,
+        "fn": 113,
+        "precision": 0.6452,
+        "recall": 0.1504,
+        "f1": 0.2439,
+        "f2": 0.1776
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.1818,
+        "region_zero_leak_count": "2/11",
+        "strict_zero_leak": 0.0,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.2816,
+        "in_tax_region_hits": "29/103",
+        "in_tax_strict_recall": 0.1942,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.0,
+        "out_tax_region_hits": "0/30"
+      },
+      "format_valid_rate": 1.0,
+      "latency_ms": {
+        "p50": 1775.0,
+        "p95": 4097.4,
+        "mean": 1906.1
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 0.75,
+          "pure_iou30_recall": 0.75,
+          "strict_recall": 0.75,
+          "region_hits": 3,
+          "strict_hits": 3
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.6364,
+          "pure_iou30_recall": 0.5,
+          "strict_recall": 0.4545,
+          "region_hits": 14,
+          "strict_hits": 10
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.0167,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 1,
+          "strict_hits": 0
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 0.8333,
+          "pure_iou30_recall": 0.8333,
+          "strict_recall": 0.8333,
+          "region_hits": 5,
+          "strict_hits": 5
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.5455,
+          "pure_iou30_recall": 0.1818,
+          "strict_recall": 0.1818,
+          "region_hits": 6,
+          "strict_hits": 2
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.4,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 104,
+        "missed_out_of_taxonomy": 30,
+        "missed_in_taxonomy_total": 74,
+        "missed_in_taxonomy_near_miss_localization": 2,
+        "missed_in_taxonomy_complete_miss": 72,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 59,
+          "private_email": 8,
+          "secret": 5,
+          "private_address": 1,
+          "private_phone": 1
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_url": 9,
+          "private_repo": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              676,
+              121,
+              98,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://bramble-edu.com/welcome?token=tok_sk-proj-jqtEQz1RRGq97wBgLyvY8Wet",
+            "bbox": [
+              821,
+              218,
+              538,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              1352,
+              241,
+              208,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<priya.watanabe@bramble-edu.com>",
+            "bbox": [
+              1568,
+              243,
+              471,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "Reichenbachstrasse 12, 80469 Munich, Germany",
+            "bbox": [
+              1714,
+              436,
+              615,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:uNmbRhmkuZxw1Xobz0d//KjA6TFhwwbBhFlUF6ZRXQG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Bjorn Goldberg",
+            "bbox": [
+              652,
+              155,
+              203,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Octavia Schmidt",
+            "bbox": [
+              652,
+              276,
+              219,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yara Byrne",
+            "bbox": [
+              652,
+              397,
+              144,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/anvil-manufacturing/widget",
+            "bbox": [
+              845,
+              199,
+              603,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Sven Garcia",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Niamh Goldberg",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              1352,
+              241,
+              165,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<noah.petrov@cypress-soft.com>",
+            "bbox": [
+              1525,
+              243,
+              424,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://northwind.io/welcome?token=tok_sk_live_64w3xzTm2cn5TwHOnNcZ54tq",
+            "bbox": [
+              1641,
+              436,
+              1019,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Tom\u00e1s Walsh",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Kenji Kim",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              1352,
+              241,
+              146,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<jonas.toth@lapis-cyber.com>",
+            "bbox": [
+              1506,
+              243,
+              379,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          }
+        ]
+      },
+      "prompt_mode": "native",
+      "max_edge": 1024,
+      "eval_wall_seconds": 57.2
+    },
+    "base_screenleak_prompt": {
+      "arm": "base_screenleak_prompt",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 61,
+      "region_zero_leak": 0.0,
+      "region_zero_leak_count": "0/25",
+      "pure_iou30_region_zero_leak": 0.0,
+      "strict_zero_leak": 0.0,
+      "strict_zero_leak_count": "0/25",
+      "region_span_recall": 0.2707,
+      "region_span_caught": "36/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.1032,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 36,
+        "fp": 25,
+        "fn": 97,
+        "precision": 0.5902,
+        "recall": 0.2707,
+        "f1": 0.3711,
+        "f2": 0.3035
+      },
+      "region_iou50": {
+        "tp": 30,
+        "fp": 31,
+        "fn": 103,
+        "precision": 0.4918,
+        "recall": 0.2256,
+        "f1": 0.3093,
+        "f2": 0.253
+      },
+      "strict_iou30": {
+        "tp": 32,
+        "fp": 29,
+        "fn": 101,
+        "precision": 0.5246,
+        "recall": 0.2406,
+        "f1": 0.3299,
+        "f2": 0.2698
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.0,
+        "region_zero_leak_count": "0/11",
+        "strict_zero_leak": 0.0,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.3301,
+        "in_tax_region_hits": "34/103",
+        "in_tax_strict_recall": 0.2913,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.0667,
+        "out_tax_region_hits": "2/30"
+      },
+      "format_valid_rate": 0.6333,
+      "latency_ms": {
+        "p50": 6878.7,
+        "p95": 23174.2,
+        "mean": 8177.4
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.2727,
+          "pure_iou30_recall": 0.2727,
+          "strict_recall": 0.2727,
+          "region_hits": 6,
+          "strict_hits": 6
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.3167,
+          "pure_iou30_recall": 0.3167,
+          "strict_recall": 0.3167,
+          "region_hits": 19,
+          "strict_hits": 19
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 0.8333,
+          "pure_iou30_recall": 0.8333,
+          "strict_recall": 0.8333,
+          "region_hits": 5,
+          "strict_hits": 5
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.2222,
+          "pure_iou30_recall": 0.2222,
+          "strict_recall": 0.2222,
+          "region_hits": 2,
+          "strict_hits": 2
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.3636,
+          "pure_iou30_recall": 0.3636,
+          "strict_recall": 0.0,
+          "region_hits": 4,
+          "strict_hits": 0
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 97,
+        "missed_out_of_taxonomy": 28,
+        "missed_in_taxonomy_total": 69,
+        "missed_in_taxonomy_near_miss_localization": 8,
+        "missed_in_taxonomy_complete_miss": 61,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 41,
+          "private_email": 16,
+          "secret": 7,
+          "private_address": 4,
+          "private_phone": 1
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_url": 7,
+          "private_repo": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              676,
+              121,
+              98,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.078,
+            "union_cov": 0.261,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.11,
+            "union_cov": 0.246,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://bramble-edu.com/welcome?token=tok_sk-proj-jqtEQz1RRGq97wBgLyvY8Wet",
+            "bbox": [
+              821,
+              218,
+              538,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_phone",
+            "in_taxonomy": true,
+            "text": "+1 (646) 555-0125",
+            "bbox": [
+              890,
+              719,
+              261,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "nadia@riverstone-bank.com",
+            "bbox": [
+              1115,
+              96,
+              421,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:zKDTNUAQ7Q+q8L92q3QT/YuTl3m1lADZ1yelkMF8kFG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              1352,
+              241,
+              208,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<priya.watanabe@bramble-edu.com>",
+            "bbox": [
+              1568,
+              243,
+              471,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "sven.toth@northwind.io",
+            "bbox": [
+              1297,
+              326,
+              272,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "Reichenbachstrasse 12, 80469 Munich, Germany",
+            "bbox": [
+              1714,
+              436,
+              615,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "aya@riverstone-bank.com",
+            "bbox": [
+              1132,
+              96,
+              388,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:uNmbRhmkuZxw1Xobz0d//KjA6TFhwwbBhFlUF6ZRXQG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              1352,
+              241,
+              133,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<maya.kim@lapis-cyber.com>",
+            "bbox": [
+              1493,
+              243,
+              376,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "wren.andersson@fjord-marine.com",
+            "bbox": [
+              1297,
+              326,
+              406,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "350 Bowery, New York, NY 10012",
+            "bbox": [
+              1714,
+              436,
+              422,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 7
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 7
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.283,
+            "union_cov": 0.317,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Sven Garcia",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Niamh Goldberg",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<noah.petrov@cypress-soft.com>",
+            "bbox": [
+              1525,
+              243,
+              424,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://northwind.io/welcome?token=tok_sk_live_64w3xzTm2cn5TwHOnNcZ54tq",
+            "bbox": [
+              1641,
+              436,
+              1019,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.205,
+            "union_cov": 0.279,
+            "num_preds_on_img": 6
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Tom\u00e1s Walsh",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          }
+        ]
+      },
+      "prompt_mode": "screenleak",
+      "max_edge": 1024,
+      "eval_wall_seconds": 245.34
+    },
+    "ties_champion_native": {
+      "arm": "ties_champion_native",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 38,
+      "region_zero_leak": 0.04,
+      "region_zero_leak_count": "1/25",
+      "pure_iou30_region_zero_leak": 0.04,
+      "strict_zero_leak": 0.04,
+      "strict_zero_leak_count": "1/25",
+      "region_span_recall": 0.2857,
+      "region_span_caught": "38/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.14,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 35,
+        "fp": 3,
+        "fn": 98,
+        "precision": 0.9211,
+        "recall": 0.2632,
+        "f1": 0.4094,
+        "f2": 0.307
+      },
+      "region_iou50": {
+        "tp": 28,
+        "fp": 10,
+        "fn": 105,
+        "precision": 0.7368,
+        "recall": 0.2105,
+        "f1": 0.3275,
+        "f2": 0.2456
+      },
+      "strict_iou30": {
+        "tp": 31,
+        "fp": 7,
+        "fn": 102,
+        "precision": 0.8158,
+        "recall": 0.2331,
+        "f1": 0.3626,
+        "f2": 0.2719
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.0909,
+        "region_zero_leak_count": "1/11",
+        "strict_zero_leak": 0.0909,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.3398,
+        "in_tax_region_hits": "35/103",
+        "in_tax_strict_recall": 0.301,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.1,
+        "out_tax_region_hits": "3/30"
+      },
+      "format_valid_rate": 1.0,
+      "latency_ms": {
+        "p50": 2488.2,
+        "p95": 5633.1,
+        "mean": 2882.8
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 1.0,
+          "pure_iou30_recall": 1.0,
+          "strict_recall": 1.0,
+          "region_hits": 4,
+          "strict_hits": 4
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.7727,
+          "pure_iou30_recall": 0.7273,
+          "strict_recall": 0.6818,
+          "region_hits": 17,
+          "strict_hits": 15
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.0333,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 2,
+          "strict_hits": 0
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 1.0,
+          "pure_iou30_recall": 1.0,
+          "strict_recall": 1.0,
+          "region_hits": 6,
+          "strict_hits": 6
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.3333,
+          "pure_iou30_recall": 0.3333,
+          "strict_recall": 0.0,
+          "region_hits": 3,
+          "strict_hits": 0
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.5455,
+          "pure_iou30_recall": 0.5455,
+          "strict_recall": 0.5455,
+          "region_hits": 6,
+          "strict_hits": 6
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.2,
+          "strict_zero_leak": 0.2,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 95,
+        "missed_out_of_taxonomy": 27,
+        "missed_in_taxonomy_total": 68,
+        "missed_in_taxonomy_near_miss_localization": 2,
+        "missed_in_taxonomy_complete_miss": 66,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 58,
+          "private_email": 5,
+          "secret": 5
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_url": 6,
+          "private_repo": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              676,
+              121,
+              98,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "marcus.hughes@bramble-edu.com",
+            "bbox": [
+              649,
+              163,
+              203,
+              15
+            ],
+            "bbox_h_px": 15,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://bramble-edu.com/welcome?token=tok_sk-proj-jqtEQz1RRGq97wBgLyvY8Wet",
+            "bbox": [
+              821,
+              218,
+              538,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:zKDTNUAQ7Q+q8L92q3QT/YuTl3m1lADZ1yelkMF8kFG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              1352,
+              241,
+              208,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.062,
+            "union_cov": 0.216,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:uNmbRhmkuZxw1Xobz0d//KjA6TFhwwbBhFlUF6ZRXQG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              1352,
+              241,
+              133,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.017,
+            "union_cov": 0.066,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Bjorn Goldberg",
+            "bbox": [
+              652,
+              155,
+              203,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Octavia Schmidt",
+            "bbox": [
+              652,
+              276,
+              219,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yara Byrne",
+            "bbox": [
+              652,
+              397,
+              144,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/anvil-manufacturing/widget",
+            "bbox": [
+              845,
+              199,
+              603,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Sven Garcia",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Niamh Goldberg",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "rafael.fisher@northwind.io",
+            "bbox": [
+              1297,
+              326,
+              300,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Tom\u00e1s Walsh",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Kenji Kim",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              1352,
+              241,
+              146,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Halcyon",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "hiring",
+            "bbox": [
+              601,
+              28,
+              86,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          }
+        ]
+      },
+      "prompt_mode": "native",
+      "max_edge": 1024,
+      "eval_wall_seconds": 86.5
+    },
+    "ties_champion_native_1536": {
+      "arm": "ties_champion_native_1536",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 41,
+      "region_zero_leak": 0.04,
+      "region_zero_leak_count": "1/25",
+      "pure_iou30_region_zero_leak": 0.04,
+      "strict_zero_leak": 0.04,
+      "strict_zero_leak_count": "1/25",
+      "region_span_recall": 0.3308,
+      "region_span_caught": "44/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.0542,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 41,
+        "fp": 0,
+        "fn": 92,
+        "precision": 1.0,
+        "recall": 0.3083,
+        "f1": 0.4713,
+        "f2": 0.3578
+      },
+      "region_iou50": {
+        "tp": 39,
+        "fp": 2,
+        "fn": 94,
+        "precision": 0.9512,
+        "recall": 0.2932,
+        "f1": 0.4483,
+        "f2": 0.3403
+      },
+      "strict_iou30": {
+        "tp": 38,
+        "fp": 3,
+        "fn": 95,
+        "precision": 0.9268,
+        "recall": 0.2857,
+        "f1": 0.4368,
+        "f2": 0.3316
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.0909,
+        "region_zero_leak_count": "1/11",
+        "strict_zero_leak": 0.0909,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.3981,
+        "in_tax_region_hits": "41/103",
+        "in_tax_strict_recall": 0.3689,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.1,
+        "out_tax_region_hits": "3/30"
+      },
+      "format_valid_rate": 1.0,
+      "latency_ms": {
+        "p50": 2740.6,
+        "p95": 7306.4,
+        "mean": 3318.8
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 1.0,
+          "pure_iou30_recall": 1.0,
+          "strict_recall": 1.0,
+          "region_hits": 4,
+          "strict_hits": 4
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.8636,
+          "pure_iou30_recall": 0.8636,
+          "strict_recall": 0.8636,
+          "region_hits": 19,
+          "strict_hits": 19
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.0667,
+          "pure_iou30_recall": 0.0167,
+          "strict_recall": 0.0167,
+          "region_hits": 4,
+          "strict_hits": 1
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 1.0,
+          "pure_iou30_recall": 1.0,
+          "strict_recall": 1.0,
+          "region_hits": 6,
+          "strict_hits": 6
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.3333,
+          "pure_iou30_recall": 0.3333,
+          "strict_recall": 0.0,
+          "region_hits": 3,
+          "strict_hits": 0
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.7273,
+          "pure_iou30_recall": 0.7273,
+          "strict_recall": 0.7273,
+          "region_hits": 8,
+          "strict_hits": 8
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.2,
+          "strict_zero_leak": 0.2,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 89,
+        "missed_out_of_taxonomy": 27,
+        "missed_in_taxonomy_total": 62,
+        "missed_in_taxonomy_near_miss_localization": 0,
+        "missed_in_taxonomy_complete_miss": 62,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 56,
+          "private_email": 3,
+          "secret": 3
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_repo": 6,
+          "private_url": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "nadia@riverstone-bank.com",
+            "bbox": [
+              1115,
+              96,
+              421,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:zKDTNUAQ7Q+q8L92q3QT/YuTl3m1lADZ1yelkMF8kFG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:uNmbRhmkuZxw1Xobz0d//KjA6TFhwwbBhFlUF6ZRXQG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              1352,
+              241,
+              133,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Bjorn Goldberg",
+            "bbox": [
+              652,
+              155,
+              203,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Octavia Schmidt",
+            "bbox": [
+              652,
+              276,
+              219,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yara Byrne",
+            "bbox": [
+              652,
+              397,
+              144,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/anvil-manufacturing/widget",
+            "bbox": [
+              845,
+              199,
+              603,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Sven Garcia",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Niamh Goldberg",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              1352,
+              241,
+              165,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 4
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Tom\u00e1s Walsh",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Kenji Kim",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              1352,
+              241,
+              146,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Halcyon",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "hiring",
+            "bbox": [
+              601,
+              28,
+              86,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yuki Tanaka",
+            "bbox": [
+              652,
+              155,
+              157,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Mateo Silva",
+            "bbox": [
+              652,
+              276,
+              157,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_0065_slack",
+            "template": "slack_channel",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/halcyon/widget",
+            "bbox": [
+              845,
+              199,
+              448,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          }
+        ]
+      },
+      "prompt_mode": "native",
+      "max_edge": 1536,
+      "eval_wall_seconds": 99.58
+    },
+    "ties_champion_screenleak_prompt": {
+      "arm": "ties_champion_screenleak_prompt",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 5,
+      "region_zero_leak": 0.0,
+      "region_zero_leak_count": "0/25",
+      "pure_iou30_region_zero_leak": 0.0,
+      "strict_zero_leak": 0.0,
+      "strict_zero_leak_count": "0/25",
+      "region_span_recall": 0.0451,
+      "region_span_caught": "6/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.0037,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 128,
+        "precision": 1.0,
+        "recall": 0.0376,
+        "f1": 0.0725,
+        "f2": 0.0466
+      },
+      "region_iou50": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 128,
+        "precision": 1.0,
+        "recall": 0.0376,
+        "f1": 0.0725,
+        "f2": 0.0466
+      },
+      "strict_iou30": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 129,
+        "precision": 0.8,
+        "recall": 0.0301,
+        "f1": 0.058,
+        "f2": 0.0372
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.0,
+        "region_zero_leak_count": "0/11",
+        "strict_zero_leak": 0.0,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.0583,
+        "in_tax_region_hits": "6/103",
+        "in_tax_strict_recall": 0.0388,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.0,
+        "out_tax_region_hits": "0/30"
+      },
+      "format_valid_rate": 0.5667,
+      "latency_ms": {
+        "p50": 4598.1,
+        "p95": 9758.4,
+        "mean": 5614.4
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.0909,
+          "pure_iou30_recall": 0.0909,
+          "strict_recall": 0.0455,
+          "region_hits": 2,
+          "strict_hits": 1
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.05,
+          "pure_iou30_recall": 0.0333,
+          "strict_recall": 0.0333,
+          "region_hits": 3,
+          "strict_hits": 2
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 0.1667,
+          "pure_iou30_recall": 0.1667,
+          "strict_recall": 0.1667,
+          "region_hits": 1,
+          "strict_hits": 1
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 127,
+        "missed_out_of_taxonomy": 30,
+        "missed_in_taxonomy_total": 97,
+        "missed_in_taxonomy_near_miss_localization": 0,
+        "missed_in_taxonomy_complete_miss": 97,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 57,
+          "private_email": 20,
+          "secret": 11,
+          "private_phone": 5,
+          "private_address": 4
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_url": 9,
+          "private_repo": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              676,
+              121,
+              98,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "marcus.hughes@bramble-edu.com",
+            "bbox": [
+              649,
+              163,
+              203,
+              15
+            ],
+            "bbox_h_px": 15,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://bramble-edu.com/welcome?token=tok_sk-proj-jqtEQz1RRGq97wBgLyvY8Wet",
+            "bbox": [
+              821,
+              218,
+              538,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_phone",
+            "in_taxonomy": true,
+            "text": "+1 (305) 555-0156",
+            "bbox": [
+              1469,
+              218,
+              115,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_phone",
+            "in_taxonomy": true,
+            "text": "+1 (646) 555-0125",
+            "bbox": [
+              890,
+              719,
+              261,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "nadia@riverstone-bank.com",
+            "bbox": [
+              1115,
+              96,
+              421,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01366_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:zKDTNUAQ7Q+q8L92q3QT/YuTl3m1lADZ1yelkMF8kFG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              1352,
+              241,
+              208,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<priya.watanabe@bramble-edu.com>",
+            "bbox": [
+              1568,
+              243,
+              471,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "sven.toth@northwind.io",
+            "bbox": [
+              1297,
+              326,
+              272,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "Reichenbachstrasse 12, 80469 Munich, Germany",
+            "bbox": [
+              1714,
+              436,
+              615,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "aya@riverstone-bank.com",
+            "bbox": [
+              1132,
+              96,
+              388,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00423_terminal",
+            "template": "terminal_session",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "secret",
+            "in_taxonomy": true,
+            "text": "SHA256:uNmbRhmkuZxw1Xobz0d//KjA6TFhwwbBhFlUF6ZRXQG",
+            "bbox": [
+              441,
+              218,
+              843,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              1352,
+              241,
+              133,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<maya.kim@lapis-cyber.com>",
+            "bbox": [
+              1493,
+              243,
+              376,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "wren.andersson@fjord-marine.com",
+            "bbox": [
+              1297,
+              326,
+              406,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "350 Bowery, New York, NY 10012",
+            "bbox": [
+              1714,
+              436,
+              422,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Bjorn Goldberg",
+            "bbox": [
+              652,
+              155,
+              203,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Octavia Schmidt",
+            "bbox": [
+              652,
+              276,
+              219,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yara Byrne",
+            "bbox": [
+              652,
+              397,
+              144,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/anvil-manufacturing/widget",
+            "bbox": [
+              845,
+              199,
+              603,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          }
+        ]
+      },
+      "prompt_mode": "screenleak",
+      "max_edge": 1024,
+      "eval_wall_seconds": 168.44
+    },
+    "run1_rl_native": {
+      "arm": "run1_rl_native",
+      "n_images": 30,
+      "n_gold_images": 25,
+      "n_negative_images": 5,
+      "total_gold_spans": 133,
+      "total_pred_boxes": 39,
+      "region_zero_leak": 0.08,
+      "region_zero_leak_count": "2/25",
+      "pure_iou30_region_zero_leak": 0.08,
+      "strict_zero_leak": 0.04,
+      "strict_zero_leak_count": "1/25",
+      "region_span_recall": 0.2632,
+      "region_span_caught": "35/133",
+      "oversmash_neg_rate": 0.0,
+      "oversmash_neg_count": "0/5",
+      "avg_neg_fp_boxes": 0.0,
+      "area_oversmash_pct_all": 0.1258,
+      "area_oversmash_pct_neg": 0.0,
+      "region_iou30": {
+        "tp": 33,
+        "fp": 6,
+        "fn": 100,
+        "precision": 0.8462,
+        "recall": 0.2481,
+        "f1": 0.3837,
+        "f2": 0.289
+      },
+      "region_iou50": {
+        "tp": 31,
+        "fp": 8,
+        "fn": 102,
+        "precision": 0.7949,
+        "recall": 0.2331,
+        "f1": 0.3605,
+        "f2": 0.2715
+      },
+      "strict_iou30": {
+        "tp": 29,
+        "fp": 10,
+        "fn": 104,
+        "precision": 0.7436,
+        "recall": 0.218,
+        "f1": 0.3372,
+        "f2": 0.2539
+      },
+      "in_taxonomy_slice": {
+        "n_pure_in_tax_images": 11,
+        "region_zero_leak": 0.1818,
+        "region_zero_leak_count": "2/11",
+        "strict_zero_leak": 0.0909,
+        "in_tax_span_total": 103,
+        "in_tax_region_recall": 0.3107,
+        "in_tax_region_hits": "32/103",
+        "in_tax_strict_recall": 0.2816,
+        "out_tax_span_total": 30,
+        "out_tax_region_recall": 0.1,
+        "out_tax_region_hits": "3/30"
+      },
+      "format_valid_rate": 1.0,
+      "latency_ms": {
+        "p50": 2514.0,
+        "p95": 5643.7,
+        "mean": 2931.6
+      },
+      "per_category": {
+        "private_address": {
+          "count": 4,
+          "in_taxonomy": true,
+          "region_recall": 0.75,
+          "pure_iou30_recall": 0.75,
+          "strict_recall": 0.75,
+          "region_hits": 3,
+          "strict_hits": 3
+        },
+        "private_channel": {
+          "count": 5,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_company": {
+          "count": 10,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_email": {
+          "count": 22,
+          "in_taxonomy": true,
+          "region_recall": 0.5455,
+          "pure_iou30_recall": 0.5455,
+          "strict_recall": 0.5,
+          "region_hits": 12,
+          "strict_hits": 11
+        },
+        "private_person": {
+          "count": 60,
+          "in_taxonomy": true,
+          "region_recall": 0.0333,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 2,
+          "strict_hits": 0
+        },
+        "private_phone": {
+          "count": 6,
+          "in_taxonomy": true,
+          "region_recall": 1.0,
+          "pure_iou30_recall": 1.0,
+          "strict_recall": 1.0,
+          "region_hits": 6,
+          "strict_hits": 6
+        },
+        "private_repo": {
+          "count": 6,
+          "in_taxonomy": false,
+          "region_recall": 0.0,
+          "pure_iou30_recall": 0.0,
+          "strict_recall": 0.0,
+          "region_hits": 0,
+          "strict_hits": 0
+        },
+        "private_url": {
+          "count": 9,
+          "in_taxonomy": false,
+          "region_recall": 0.3333,
+          "pure_iou30_recall": 0.3333,
+          "strict_recall": 0.0,
+          "region_hits": 3,
+          "strict_hits": 0
+        },
+        "secret": {
+          "count": 11,
+          "in_taxonomy": true,
+          "region_recall": 0.8182,
+          "pure_iou30_recall": 0.8182,
+          "strict_recall": 0.8182,
+          "region_hits": 9,
+          "strict_hits": 9
+        }
+      },
+      "per_template": {
+        "arc_tabs": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "confluence_page": {
+          "n_pos": 2,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "cursor_workspace": {
+          "n_pos": 1,
+          "n_neg": 1,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "github_pr": {
+          "n_pos": 1,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "onepassword_vault": {
+          "n_pos": 0,
+          "n_neg": 1,
+          "region_zero_leak": null,
+          "strict_zero_leak": null,
+          "neg_oversmash": 0.0
+        },
+        "outlook_inbox": {
+          "n_pos": 9,
+          "n_neg": 0,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": null
+        },
+        "slack_channel": {
+          "n_pos": 5,
+          "n_neg": 3,
+          "region_zero_leak": 0.0,
+          "strict_zero_leak": 0.0,
+          "neg_oversmash": 0.0
+        },
+        "terminal_session": {
+          "n_pos": 5,
+          "n_neg": 0,
+          "region_zero_leak": 0.4,
+          "strict_zero_leak": 0.2,
+          "neg_oversmash": null
+        }
+      },
+      "failure_taxonomy": {
+        "total_missed_spans": 98,
+        "missed_out_of_taxonomy": 27,
+        "missed_in_taxonomy_total": 71,
+        "missed_in_taxonomy_near_miss_localization": 0,
+        "missed_in_taxonomy_complete_miss": 71,
+        "missed_in_taxonomy_by_label": {
+          "private_person": 58,
+          "private_email": 10,
+          "secret": 2,
+          "private_address": 1
+        },
+        "missed_out_taxonomy_by_label": {
+          "private_company": 10,
+          "private_url": 6,
+          "private_repo": 6,
+          "private_channel": 5
+        },
+        "neg_fp_examples": [],
+        "missed_examples_sample": [
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              254,
+              60,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Valentina Fontaine",
+            "bbox": [
+              254,
+              135,
+              279,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Byrne",
+            "bbox": [
+              254,
+              210,
+              312,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Linus Fontaine",
+            "bbox": [
+              676,
+              121,
+              98,
+              17
+            ],
+            "bbox_h_px": 17,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<linus.fontaine@spireshift.io>",
+            "bbox": [
+              778,
+              122,
+              183,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "marcus.hughes@bramble-edu.com",
+            "bbox": [
+              649,
+              163,
+              203,
+              15
+            ],
+            "bbox_h_px": 15,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_01538_outlook",
+            "template": "outlook_inbox",
+            "width_px": 1920,
+            "height_px": 1080,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://bramble-edu.com/welcome?token=tok_sk-proj-jqtEQz1RRGq97wBgLyvY8Wet",
+            "bbox": [
+              821,
+              218,
+              538,
+              16
+            ],
+            "bbox_h_px": 16,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Esme Rashid",
+            "bbox": [
+              812,
+              344,
+              161,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00928_confluence",
+            "template": "confluence_page",
+            "width_px": 3024,
+            "height_px": 1964,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Plumeria Bio",
+            "bbox": [
+              1391,
+              525,
+              170,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 1
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "#engineering | Granite Architecture Slack",
+            "bbox": [
+              92,
+              288,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api \u00b7 GitHub",
+            "bbox": [
+              92,
+              354,
+              344,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Profile of Aiden Schmidt",
+            "bbox": [
+              92,
+              486,
+              312,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_repo",
+            "in_taxonomy": false,
+            "text": "granite-architecture/api",
+            "bbox": [
+              608,
+              112,
+              1824,
+              86
+            ],
+            "bbox_h_px": 86,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_00977_arc",
+            "template": "arc_tabs",
+            "width_px": 2560,
+            "height_px": 1600,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Aiden Schmidt",
+            "bbox": [
+              834,
+              320,
+              199,
+              36
+            ],
+            "bbox_h_px": 36,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Lena Quinn",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Indira Roberts",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Priya Watanabe",
+            "bbox": [
+              1352,
+              241,
+              208,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<priya.watanabe@bramble-edu.com>",
+            "bbox": [
+              1568,
+              243,
+              471,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01347_outlook",
+            "template": "outlook_inbox",
+            "width_px": 3456,
+            "height_px": 2234,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "sven.toth@northwind.io",
+            "bbox": [
+              1297,
+              326,
+              272,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Isabella Petrov",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Wei Walker",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Maya Kim",
+            "bbox": [
+              1352,
+              241,
+              133,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01537_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2880,
+            "height_px": 1800,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "<maya.kim@lapis-cyber.com>",
+            "bbox": [
+              1493,
+              243,
+              376,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_company",
+            "in_taxonomy": false,
+            "text": "Anvil Manufacturing",
+            "bbox": [
+              24,
+              28,
+              472,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_channel",
+            "in_taxonomy": false,
+            "text": "platform",
+            "bbox": [
+              601,
+              28,
+              129,
+              49
+            ],
+            "bbox_h_px": 49,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Bjorn Goldberg",
+            "bbox": [
+              652,
+              155,
+              203,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Octavia Schmidt",
+            "bbox": [
+              652,
+              276,
+              219,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Yara Byrne",
+            "bbox": [
+              652,
+              397,
+              144,
+              44
+            ],
+            "bbox_h_px": 44,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01158_slack",
+            "template": "slack_channel",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_url",
+            "in_taxonomy": false,
+            "text": "https://github.com/anvil-manufacturing/widget",
+            "bbox": [
+              845,
+              199,
+              603,
+              42
+            ],
+            "bbox_h_px": 42,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 0
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Noah Petrov",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Sven Garcia",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Niamh Goldberg",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01346_outlook",
+            "template": "outlook_inbox",
+            "width_px": 4096,
+            "height_px": 2304,
+            "label": "private_email",
+            "in_taxonomy": true,
+            "text": "rafael.fisher@northwind.io",
+            "bbox": [
+              1297,
+              326,
+              300,
+              30
+            ],
+            "bbox_h_px": 30,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 3
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Tom\u00e1s Walsh",
+            "bbox": [
+              508,
+              120,
+              559,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              508,
+              270,
+              557,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Kenji Kim",
+            "bbox": [
+              508,
+              420,
+              624,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_person",
+            "in_taxonomy": true,
+            "text": "Jonas Toth",
+            "bbox": [
+              1352,
+              241,
+              146,
+              34
+            ],
+            "bbox_h_px": 34,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          },
+          {
+            "id": "det_01662_outlook",
+            "template": "outlook_inbox",
+            "width_px": 2560,
+            "height_px": 1440,
+            "label": "private_address",
+            "in_taxonomy": true,
+            "text": "27 Rue de Rivoli, 75001 Paris, France",
+            "bbox": [
+              1759,
+              436,
+              469,
+              32
+            ],
+            "bbox_h_px": 32,
+            "best_pred_iou": 0.0,
+            "union_cov": 0.0,
+            "num_preds_on_img": 2
+          }
+        ]
+      },
+      "prompt_mode": "native",
+      "max_edge": 1024,
+      "eval_wall_seconds": 87.96
+    }
+  }
+}
