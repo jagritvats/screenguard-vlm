@@ -149,8 +149,8 @@ def _load_resized_image(image_path: str, max_edge: int) -> tuple[Image.Image, in
     longest = max(orig_w, orig_h)
     if max_edge > 0 and longest > max_edge:
         scale = max_edge / float(longest)
-        new_w = max(32, int(round(orig_w * scale)))
-        new_h = max(32, int(round(orig_h * scale)))
+        new_w = max(32, round(orig_w * scale))
+        new_h = max(32, round(orig_h * scale))
         img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
     return img, orig_w, orig_h
 
